@@ -48,7 +48,9 @@ def show_bar_chart_stars_per_country(data):
     """
     Create a bar chart showing the average rating per country
     """
-    ...
+    plotting_data = data.groupby("Country")["Stars"].mean()
+    plotting_data.plot(kind="bar")
+    plt.show()
 
 
 def find_best_per_country(data, country):
@@ -56,7 +58,7 @@ def find_best_per_country(data, country):
     Find and return the index of the row with the highest rating per country.
     If there are two with equal rating, you can return either.
     """
-    ...
+    return data.loc[data[country].idxmax(), "sn"]
 
 
 def find_worst_per_country(data, country):
@@ -121,9 +123,6 @@ def menu():
 
 # the main program is below - complete the functions one at a time and test them!
 
-ramen_data = pd.read_csv("ramen-ratings.csv")
-print(ramen_data)
-
 
 def safe_float(string):
     try:
@@ -132,7 +131,11 @@ def safe_float(string):
         return None
 
 
+ramen_data = pd.read_csv("ramen-ratings.csv")
+print(ramen_data)
 ramen_data["Stars"] = ramen_data["Stars"].map(lambda x: safe_float(x))
+
+find_best_per_country(ramen_data, "Nigeria")
 
 while True:
     choice = menu()
