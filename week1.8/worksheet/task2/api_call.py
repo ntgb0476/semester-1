@@ -1,16 +1,23 @@
-
+#!/usr/sbin/uv run
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#   "httpx",
+# ]
+# ///
 import httpx
 
 base_url = "https://dummyjson.com/"
 
-content = "posts/1"
+content = "products?limit=0"
 
 url = base_url + content  # API request
 
-response = httpx.get(url)   # API call
+response = httpx.get(url)  # API call
 
-print(response.status_code)   # HTTP response
+print(response.status_code)  # HTTP response
 
-content = response.json()   # JSON data
+content = response.json()  # JSON data
 
-print(content)
+print(content.keys())
+print(len(content["products"]))
