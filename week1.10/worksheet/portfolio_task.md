@@ -6,12 +6,12 @@ Write 5 SQL queries on the Aire Bikes database. **Your query passes only if its 
 
 Aire Bikes is the same city bike-hire scheme as last week's quiz. It has four tables:
 
-| Table | Columns |
-| --- | --- |
-| `members` | `member_id`, `first_name`, `last_name`, `membership`, `joined` |
-| `bikes` | `bike_id`, `bike_type`, `year_added` |
-| `stations` | `station_id`, `name`, `area`, `capacity` |
-| `trips` | `trip_id`, `member_id`, `bike_id`, `start_station`, `end_station`, `start_time`, `duration_mins`, `cost` |
+| Table      | Columns                                                                                                  |
+| ---------- | -------------------------------------------------------------------------------------------------------- |
+| `members`  | `member_id`, `first_name`, `last_name`, `membership`, `joined`                                           |
+| `bikes`    | `bike_id`, `bike_type`, `year_added`                                                                     |
+| `stations` | `station_id`, `name`, `area`, `capacity`                                                                 |
+| `trips`    | `trip_id`, `member_id`, `bike_id`, `start_station`, `end_station`, `start_time`, `duration_mins`, `cost` |
 
 A database diagram is provided to help you consider joins.
 
