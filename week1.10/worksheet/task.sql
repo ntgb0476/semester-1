@@ -70,6 +70,10 @@ FROM
   trips
 JOIN members
   ON members.member_id = trips.member_id
+JOIN bikes
+  ON trips.bike_id = bikes.bike_id
+WHERE
+  bikes.bike_type = 'electric'
 GROUP BY
   members.member_id
 HAVING
