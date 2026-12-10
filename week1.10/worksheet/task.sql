@@ -30,12 +30,14 @@ ORDER BY
 SELECT
   trip_id,
   last_name,
-  start_station,
+  stations.name,
   duration_mins
 FROM
   trips
 JOIN members
   ON members.member_id = trips.member_id
+JOIN stations
+  ON trips.start_station = stations.station_id
 WHERE
   duration_mins > 60
 ORDER BY
@@ -53,7 +55,10 @@ WHERE
 GROUP BY
   trips.start_station
 HAVING
-  COUNT(*) > 5;
+  COUNT(*) > 5
+ORDER BY
+  COUNT(*) DESC,
+  stations.name;
 -- W5
 SELECT
   last_name,
@@ -71,5 +76,3 @@ HAVING
   SUM(cost) > 50
 ORDER BY
   SUM(cost) DESC;
-ORDER BY
-  sum(cost) DESC;
